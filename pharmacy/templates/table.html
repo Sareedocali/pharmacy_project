@@ -1,0 +1,7 @@
+<div class="table-responsive"><table class="table table-bordered align-middle">
+<tr class="table-primary"><th>#</th><th>Medicine Name</th><th>Category</th><th>Stock</th><th>Price (USD)</th><th>Expiry Date</th><th>Action</th></tr>
+{% for m in medicines %}<tr><td>{{forloop.counter}}</td><td>{{m.name}}</td><td>{{m.category}}</td><td>{{m.stock}}</td><td>{{m.price}}</td><td>{{m.expiry_date|date:"Y-m-d"}}</td>
+<td class="text-nowrap"><a class="btn btn-primary btn-sm" href="{% url 'edit' m.pk %}" aria-label="Edit"><i class="bi bi-pencil-fill"></i></a>
+<form method="post" action="{% url 'delete' m.pk %}" class="d-inline" onsubmit="return confirm('Delete this medicine?')">{% csrf_token %}<button class="btn btn-danger btn-sm" aria-label="Delete"><i class="bi bi-trash-fill"></i></button></form></td></tr>
+{% empty %}<tr><td colspan="7" class="text-center">No medicines found.</td></tr>{% endfor %}
+</table></div>

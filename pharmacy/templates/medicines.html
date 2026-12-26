@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between mb-3"><h4>{{title}}</h4><a class="btn btn-primary" href="{% url 'add' %}">+ Add Medicine</a></div>
+<form class="input-group mb-3"><input class="form-control" name="q" value="{{q}}" placeholder="Medicine name"><button class="btn btn-primary">Search</button></form>
+{% include "table.html" %}{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load static %}{% block content %}
+<div class="row g-3 mb-3">
+<div class="col-6 col-lg-3"><div class="p-4 rounded-3 bg-primary-subtle"><h2><i class="bi bi-capsule text-primary me-3"></i>{{total}}</h2>Total Medicines</div></div>
+<div class="col-6 col-lg-3"><div class="p-4 rounded-3 bg-success-subtle"><h2><i class="bi bi-boxes text-success me-3"></i>{{in_stock}}</h2>In Stock</div></div>
+<div class="col-6 col-lg-3"><div class="p-4 rounded-3 bg-warning-subtle"><h2><i class="bi bi-cart3 text-danger me-3"></i>{{sales}}</h2>Total Sales</div></div>
+<div class="col-6 col-lg-3"><div class="p-4 rounded-3" style="background:#e6dfff"><h2><i class="bi bi-calendar3 me-3"></i>{{expiring}}</h2>Expiring Soon</div></div></div>
+<div class="d-flex flex-wrap align-items-center rounded-3 overflow-hidden mb-3" style="background:#cfe2ff">
+<img src="{% static 'pharmacist.jpg' %}" alt="Pharmacist" style="height:260px;max-width:100%;object-fit:cover" onerror="this.remove()">
+<div class="p-4"><h2 class="fw-bold">Welcome to<br>Pharmacy Management System</h2><p class="text-primary fs-5">Manage Medicines, Track Stock, and Keep Your Pharmacy Organized.</p></div></div>
+<div class="bg-white p-3 rounded-3"><div class="d-flex justify-content-between mb-3"><h4>Recent Medicines</h4><a class="btn btn-primary" href="{% url 'add' %}">+ Add Medicine</a></div>
+{% include "table.html" %}</div>{% endblock %}
