@@ -4,6 +4,7 @@ SECRET_KEY = "dev-only-change-me"
 DEBUG = True  # local only
 ALLOWED_HOSTS = ["pharmacy-project.ethiodeploy.app", "127.0.0.1", "localhost"]
 CSRF_TRUSTED_ORIGINS = ["https://pharmacy-project.ethiodeploy.app"]
+WSGI_APPLICATION = "config.wsgi.application"
 INSTALLED_APPS = [f"django.contrib.{a}" for a in ("admin", "auth", "contenttypes", "sessions", "messages", "staticfiles")] + ["pharmacy"]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
